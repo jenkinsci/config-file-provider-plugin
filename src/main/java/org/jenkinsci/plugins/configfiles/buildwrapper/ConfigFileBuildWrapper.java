@@ -90,12 +90,7 @@ public class ConfigFileBuildWrapper extends SimpleBuildWrapper {
     }
 
     private synchronized List<String> getSecretValuesToMask(Run<?,?> build) {
-        List<String> seecretsToMask = new ArrayList<>();
-        for (ManagedFile managedFile : managedFiles) {
-            Config config = ConfigFiles.getByIdOrNull(build, managedFile.getFileId());
-            seecretsToMask.addAll(config.getProvider().getSensitiveContentForMasking(config, build));
-        }
-        return seecretsToMask;
+        return ManagedFileUtil.secretsForMasking(managedFiles, build);
     }
 
     @Override

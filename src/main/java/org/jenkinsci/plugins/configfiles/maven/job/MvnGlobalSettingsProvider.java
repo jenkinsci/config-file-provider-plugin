@@ -98,6 +98,17 @@ public class MvnGlobalSettingsProvider extends GlobalSettingsProvider {
             listener.getLogger().println("using global settings config with name " + config.name);
             listener.getLogger().println("Replacing all maven server entries not found in credentials list is " + config.getIsReplaceAll());
             if (config.content != null && !config.content.isBlank()) {
+                // SECURITY-3809: refuse to provision injected credentials into a build whose console
+                // output this plugin cannot mask. Checked before any content is substituted or written,
+                // so a rejected build leaves no settings file behind.
+                MavenSettingsSecretGuard.failIfSecretsCannotBeMasked(
+                        build.getParent(),
+                        MvnConsoleLogFilter.Slot.GLOBAL_SETTINGS,
+                        CredentialsHelper.secretsForMasking(build, config.getServerCredentialMappings()),
+                        config.name,
+                        config.id,
+                        LOGGER,
+                        listener);
                 try {
 
                     FilePath workspace = build.getWorkspace();
