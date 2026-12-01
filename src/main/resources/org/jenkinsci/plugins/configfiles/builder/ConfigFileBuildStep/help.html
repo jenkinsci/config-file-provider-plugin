@@ -1,6 +1,11 @@
 <div>
 	Make <a href="/configfiles">globally configured</a> files available in
-	your local workspace. All files configured via the <a
-		href="https://wiki.jenkins-ci.org/display/JENKINS/Config+File+Provider+Plugin">config-file-provider
-		plugin</a> are available and can be referenced.
+	your local workspace. All files configured via the
+	config-file-provider plugin are available and can be referenced.
+	<p>
+		<strong>Note:</strong> This build step cannot mask credentials in the console output
+		of later build steps. If a config file injects secrets, the build will fail with
+		a message directing you to use the <em>Provide Configuration files</em> option in the
+		<strong>Build Environment</strong> section instead, which masks secrets in the log.
+	</p>
 </div>
