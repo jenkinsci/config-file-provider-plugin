@@ -171,6 +171,8 @@ class CredentialsHelperTest {
         String filePermissions = xpath.evaluate("filePermissions", server);
         String directoryPermissions = xpath.evaluate("directoryPermissions", server);
         String configuration = xpath.evaluate("configuration", server);
+        String repositoryOrigin1 = xpath.evaluate("repositoryOrigins/repositoryOrigin[1]", server);
+        String repositoryOrigin2 = xpath.evaluate("repositoryOrigins/repositoryOrigin[2]", server);
 
         // ensure it is still a valid XML document
         doc = DocumentBuilderFactory.newInstance()
@@ -191,5 +193,14 @@ class CredentialsHelperTest {
                 configuration.trim(),
                 xpath.evaluate("configuration", server).trim(),
                 "configuration is not set correct");
+        assertEquals(
+                repositoryOrigin1,
+                xpath.evaluate("repositoryOrigins/repositoryOrigin[1]", server),
+                "first repositoryOrigin is not preserved");
+
+        assertEquals(
+                repositoryOrigin2,
+                xpath.evaluate("repositoryOrigins/repositoryOrigin[2]", server),
+                "second repositoryOrigin is not preserved");
     }
 }

@@ -46,8 +46,12 @@ import hudson.util.Secret;
 public class CredentialsHelper {
 
     private static final Logger LOGGER = Logger.getLogger(CredentialsHelper.class.getName());
-    private static final Collection<String> ATTRIBUTES_TO_KEEP = Arrays.asList("filePermissions", "directoryPermissions", "configuration");
-
+    private static final Collection<String> ATTRIBUTES_TO_KEEP =
+            Arrays.asList(
+                    "filePermissions",
+                    "directoryPermissions",
+                    "configuration",
+                    "repositoryOrigins");
     /**
      * hide constructor
      */
